@@ -20,17 +20,8 @@ public class sistempulsa {
     // ──────────────────────────────────────────
     //  Format Rupiah
     // ──────────────────────────────────────────
-    static String formatRupiah(long angka) {
-        String s    = String.valueOf(angka);
-        StringBuilder sb = new StringBuilder();
-        int sisa = s.length() % 3;
-        if (sisa > 0) sb.append(s, 0, sisa);
-        for (int i = sisa; i < s.length(); i += 3) {
-            if (sb.length() > 0) sb.append('.');
-            sb.append(s, i, i + 3);
-        }
-        return "Rp " + sb;
-    }
+    
+
 
     // ──────────────────────────────────────────
     //  Tampilkan menu nominal
