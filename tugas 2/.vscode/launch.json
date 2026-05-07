@@ -1,0 +1,35 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "TiketHutanBelakaa",
+            "request": "launch",
+            "mainClass": "TiketHutanBelakaa",
+            "projectName": "tugas 2_d1e259fa"
+        },
+        {
+            "type": "java",
+            "name": "tiket",
+            "request": "launch",
+            "mainClass": "tiket",
+            "projectName": "tugas 2_d1e259fa"
+        },
+        {
+            "name": "Python Debugger: Current File",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        }
+    ]
+}
