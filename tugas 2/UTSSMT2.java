@@ -2,30 +2,26 @@ import java.util.Scanner;
 
 public class UTSSMT2 {
 
-    static String formatRp(long n) {
-        String s = String.valueOf(n);
-        StringBuilder sb = new StringBuilder();
-        int sisa = s.length() % 3;
-        if (sisa > 0) sb.append(s, 0, sisa);
-        for (int i = sisa; i < s.length(); i += 3) {
-            if (sb.length() > 0) sb.append('.');
-            sb.append(s, i, i + 3);
-        }
-        return "Rp " + sb;
-    }
+        static String formatRp(long n) {
+        String angka = String.valueOf(n);
+        String hasil = "";
+
+            for (int i = 0; i < angka.length(); i++) {
+            int sisaDigit = angka.length() - i;
+            if (i > 0 && sisaDigit % 3 == 0) hasil += ".";
+            hasil += angka.charAt(i);
+            }
+            return "Rp " + hasil;
+            }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-
-        // nominal tersedia
-        int[] daftarNominal = {15000, 25000, 50000, 100000};
-    
+        
+        int[] daftarNominal = {15000,20000,25000,30000,35000,40000,50000,60000,70000,80000,90000,100000};
         int ADMIN = 2000;
-
-        System.out.print("YANG BELI BERAPA ORANGP? ");
+        System.out.print("YANG BELI BERAPA ORANG CAK E ? ");
         int n = Integer.parseInt(sc.nextLine().trim());
-
-        // jenis array 1 dimensi
+        
         int[] nominal   = new int[n];
         int[] admin     = new int[n];
         int[] cashback  = new int[n];
@@ -50,10 +46,8 @@ public class UTSSMT2 {
                     System.out.println("Pilihan tidak valid, default Rp 15.000");
                     nominal[i] = daftarNominal[0];
             }
-
             admin[i] = ADMIN;
-
-            // if cashback
+            // sistem cashback
             if (nominal[i] > 100000) {
                 cashback[i] = (int)(nominal[i] * 0.15);
             } else if (nominal[i] > 50000) {
@@ -61,29 +55,23 @@ public class UTSSMT2 {
             } else {
                 cashback[i] = 0;
             }
-
             total[i] = nominal[i] + admin[i] - cashback[i];
         }
-
-
-        int grandTotal    = 0;
-        int grandCashback = 0;
-
-        for (int i = 0; i < n; i++) {
+        int Total    = 0;
+        int Cashback = 0;
+            for (int i = 0; i < n; i++) {
             System.out.println("\nPelanggan " + (i+1));
             System.out.println("Nominal    : " + formatRp(nominal[i]));
             System.out.println("Biaya Admin: " + formatRp(admin[i]));
             System.out.println("Cashback   : " + formatRp(cashback[i]));
             System.out.println("Total Bayar: " + formatRp(total[i]));
             System.out.println("------------------------------");
-
-            grandTotal    += total[i];
-            grandCashback += cashback[i];
+            Total    += total[i];
+            Cashback += cashback[i];
         }
-
         System.out.println("\nTotal Pelanggan : " + n);
-        System.out.println("Total Cashback  : " + formatRp(grandCashback));
-        System.out.println("Grand Total     : " + formatRp(grandTotal));
+        System.out.println("Total Cashback  : " + formatRp(Cashback));
+        System.out.println("Grand Total     : " + formatRp(Total));
         System.out.println("==============================");
 
         sc.close();
